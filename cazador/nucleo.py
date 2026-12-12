@@ -9,6 +9,9 @@ from dataclasses import dataclass, field
 
 # Una baja mayor a esto respecto al precio habitual del producto dispara un aviso.
 CAIDA_MINIMA = 0.30
+# Tiendas con un umbral de baja propio. AMV entrega igual cuando el precio está mal,
+# así que se avisa desde una baja menor.
+CAIDA_MINIMA_POR_TIENDA = {"AMV Store": 0.25}
 # Para productos nuevos (sin historial): descuento contra el precio de lista que dispara aviso.
 DESCUENTO_LISTA_MINIMO = 0.60
 # Cuántos precios recordamos por producto.
@@ -60,7 +63,7 @@ class Historial:
         if p.disponible and p.precio > 0:
             if len(previos) >= 2:
                 habitual = statistics.median(previos)
-                if reg.get("m") == p.moneda and p.precio <= habitual * (1 - CAIDA_MINIMA):
+                if reg.get("m") == p.moneda and p.precio <= habitual * (1 - CAIDA_MINIMA_POR_TIENDA.get(p.tienda, CAIDA_MINIMA)):
                     motivo = (
                         f"bajó {1 - p.precio / habitual:.0%} respecto a su precio habitual "
                         f"({fmt(habitual, p.moneda)})"
