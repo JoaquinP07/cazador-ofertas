@@ -51,6 +51,27 @@ def responder_en(chat_id, texto: str) -> bool:
         return False
 
 
+# Chistes de grupo sobre Hernán ("Colo" / "Colorado", trabaja en la Caminera). Salen de vez en cuando.
+CHISTES_COLO = [
+    "😏 Colo, anotá la oferta antes de que te la multe un milico.",
+    "👮 Ojo Colorado: esto no se arregla con coima en la ruta.",
+    "😂 Que no se la lleve el Colo, que después dice que la \"requisó\".",
+    "🚔 Colorado, dejá la gorra y mirá esta oferta.",
+    "🕵️ Hernán, el milico de la Caminera, ya la está mirando de reojo.",
+    "😜 Colo, esta vez pagala vos, que de ladrón ya tenés fama.",
+    "🚨 Alerta Caminera: el Colo pide documentos y descuento a la vez.",
+]
+
+
+def chiste_colo(probabilidad: float = 0.2) -> str:
+    """Una línea de humor para el grupo, solo algunas veces (si no, cansa)."""
+    import random
+
+    if random.random() >= probabilidad:
+        return ""
+    return "\n\n" + random.choice(CHISTES_COLO)
+
+
 def aviso(p: Producto, motivo: str) -> str:
     return (
         f"🚨 <b>Posible error de precio</b> — {html.escape(p.tienda)}\n"

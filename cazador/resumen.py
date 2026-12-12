@@ -107,6 +107,9 @@ def correr() -> int:
     elegidos = elegir(todos)
     for p in elegidos:
         print(f"{descuento(p):.0%}", p.tienda, p.nombre, fmt(p.precio, p.moneda))
-    ok = all([telegram.enviar(m) for m in mensajes(elegidos)])
+    msgs = mensajes(elegidos)
+    if msgs:
+        msgs[-1] += telegram.chiste_colo(0.5)  # en el resumen sale más seguido
+    ok = all([telegram.enviar(m) for m in msgs])
     print("Resumen enviado" if ok else f"No se pudo enviar: {telegram.ULTIMO_ERROR}")
     return 0 if ok else 1
