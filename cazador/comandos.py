@@ -385,8 +385,13 @@ def atender(ruta_historial: pathlib.Path, espera: int = 0, cache: dict | None = 
         c["offset"] = max(c["offset"], u["update_id"] + 1)
         guardar_control(c)  # el offset queda guardado antes de ejecutar (evita repetir comandos)
         msg = u.get("message") or {}
-        if str((msg.get("chat") or {}).get("id")) != chat:
-            continue  # solo se obedece al chat configurado
+        id_chat = str((msg.get("chat") or {}).get("id"))
+        if id_chat != chat:
+            # Único comando que se atiende fuera del chat configurado: /id, para averiguar
+            # el número de un grupo nuevo. Solo dice el número; no cambia nada.
+            if (msg.get("text") or "").strip().lower().split("@", 1)[0] == "/id":
+                telegram.responder_en(id_chat, f"El número de este chat es: {id_chat}")
+            continue  # el resto solo se obedece al chat configurado
         resp = responder(msg.get("text", ""), ruta_historial, cache)
         if resp:
             telegram.enviar(resp, vista_previa=False)

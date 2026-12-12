@@ -35,6 +35,22 @@ def enviar(texto: str, vista_previa: bool = True) -> bool:
     return r.ok
 
 
+def responder_en(chat_id, texto: str) -> bool:
+    """Contesta en un chat puntual (sirve para decir el número de un grupo nuevo)."""
+    token = (os.environ.get("TELEGRAM_TOKEN") or "").strip()
+    if not token:
+        return False
+    try:
+        r = requests.post(
+            f"https://api.telegram.org/bot{token}/sendMessage",
+            json={"chat_id": chat_id, "text": texto},
+            timeout=20,
+        )
+        return r.ok
+    except requests.RequestException:
+        return False
+
+
 def aviso(p: Producto, motivo: str) -> str:
     return (
         f"🚨 <b>Posible error de precio</b> — {html.escape(p.tienda)}\n"
