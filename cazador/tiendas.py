@@ -607,4 +607,14 @@ TIENDAS: dict[str, Callable[[], list[Producto]]] = {
     "Tienda Cabal": lambda: fenicio("Tienda Cabal", "https://tiendacabal.com.uy", ["catalogo"]),  # ~370 productos
     "Compupel": lambda: fenicio("Compupel", "https://www.compupel.com.uy", ["catalogo"]),  # ~460 productos
     "X Uruguay": lambda: fenicio("X Uruguay", "https://www.xuruguay.com.uy", ["catalogo"], max_paginas=320),  # ~3.500 productos
+    "Dimm": lambda: fenicio(
+        "Dimm",
+        "https://www.dimm.com.uy",
+        ["electrodomesticos", "imagen-sonido", "celulares", "informatica", "consolas", "outlet"],
+    ),
+    "Uruimporta": lambda: woocommerce(
+        "Uruimporta",
+        "https://www.uruimporta.com.uy",
+        categorias=["electrodomestico", "electricidad-iluminacion", "herramientas"],
+    ),
 }
