@@ -1,0 +1,28 @@
+name: Mandar mensaje al grupo
+
+# Manda un texto suelto al grupo de Telegram (para avisos o chistes a mano).
+on:
+  workflow_dispatch:
+    inputs:
+      texto:
+        description: "Texto a enviar"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  mensaje:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Enviar
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TEXTO: ${{ inputs.texto }}
+        run: |
+          curl -sS --fail-with-body "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=${TEXTO}" -o /dev/null && echo "Mensaje enviado"
