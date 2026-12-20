@@ -617,4 +617,14 @@ TIENDAS: dict[str, Callable[[], list[Producto]]] = {
         "https://www.uruimporta.com.uy",
         categorias=["electrodomestico", "electricidad-iluminacion", "herramientas"],
     ),
+    # Electroventas: solo tecnología y electrodomésticos (lo de hogar va al otro cazador)
+    "Electroventas": lambda: fenicio(
+        "Electroventas",
+        "https://www.electroventas.com.uy",
+        [
+            "celulares", "accesorios-celulares", "gaming", "informatica", "imagen-audio", "smartwatch",
+            "electrodomesticos-cocina", "electrodomesticos-refrigeracion", "electrodomesticos-limpieza",
+            "electrodomesticos-climatizacion", "electrodomesticos-hogar",
+        ],
+    ),
 }
