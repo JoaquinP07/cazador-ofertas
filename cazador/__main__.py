@@ -56,7 +56,7 @@ def revisar(prueba: bool = False) -> None:
             if motivo and nombre in tiendas_conocidas:
                 avisos += 1
                 print("AVISO:", p.tienda, p.nombre, fmt(p.precio, p.moneda), motivo)
-                telegram.enviar(telegram.aviso(p, motivo) + telegram.chiste_colo())
+                telegram.enviar(telegram.aviso(p, motivo))
         print(f"{nombre}: {resumen[nombre]}")
 
     hist.limpiar()

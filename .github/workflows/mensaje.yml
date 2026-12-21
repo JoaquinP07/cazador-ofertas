@@ -1,6 +1,6 @@
 name: Mandar mensaje al grupo
 
-# Manda un texto suelto al grupo de Telegram (para avisos o chistes a mano).
+# Manda un texto suelto al grupo de Telegram (para avisos a mano).
 on:
   workflow_dispatch:
     inputs:
